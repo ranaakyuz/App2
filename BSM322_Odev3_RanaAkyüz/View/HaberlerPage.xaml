@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:BSM322_Odev3_RanaAkyüz.ViewModels"
+             x:Class="BSM322_Odev3_RanaAkyüz.View.HaberlerPage"
+             x:Name="HaberSayfasi"
+             Title="Haberler"
+             BackgroundColor="{AppThemeBinding Light=#F0F2F5, Dark=#121212}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto, *">
+
+        <Label Grid.Row="0" 
+               Text="Haberler"
+               FontSize="25"
+               FontAttributes="Bold"
+               TextColor="{AppThemeBinding Light=Black, Dark=White}"
+               HorizontalOptions="Center"
+               Margin="0,20,0,10"/>
+
+        <Grid Grid.Row="1" 
+              RowDefinitions="40, 40" 
+              ColumnDefinitions="*, *, *" 
+              ColumnSpacing="5" 
+              RowSpacing="5" 
+              Padding="10,0"
+              BackgroundColor="Transparent">
+
+            <Button Grid.Row="0" Grid.Column="0" Text="MANŞET" Command="{Binding KategoriDegistirCommand}" CommandParameter="genel" BackgroundColor="White" TextColor="#333" BorderColor="#ccc" BorderWidth="1" CornerRadius="8" FontSize="11" Padding="0"/>
+            <Button Grid.Row="0" Grid.Column="1" Text="EKONOMİ" Command="{Binding KategoriDegistirCommand}" CommandParameter="ekonomi" BackgroundColor="White" TextColor="#333" BorderColor="#ccc" BorderWidth="1" CornerRadius="8" FontSize="11" Padding="0"/>
+            <Button Grid.Row="0" Grid.Column="2" Text="SPOR" Command="{Binding KategoriDegistirCommand}" CommandParameter="spor" BackgroundColor="White" TextColor="#333" BorderColor="#ccc" BorderWidth="1" CornerRadius="8" FontSize="11" Padding="0"/>
+
+            <Button Grid.Row="1" Grid.Column="0" Text="TEKNOLOJİ" Command="{Binding KategoriDegistirCommand}" CommandParameter="teknoloji" BackgroundColor="White" TextColor="#333" BorderColor="#ccc" BorderWidth="1" CornerRadius="8" FontSize="10" Padding="0"/>
+            <Button Grid.Row="1" Grid.Column="1" Text="DÜNYA" Command="{Binding KategoriDegistirCommand}" CommandParameter="dunya" BackgroundColor="White" TextColor="#333" BorderColor="#ccc" BorderWidth="1" CornerRadius="8" FontSize="11" Padding="0"/>
+            <Button Grid.Row="1" Grid.Column="2" Text="MAGAZİN" Command="{Binding KategoriDegistirCommand}" CommandParameter="magazin" BackgroundColor="White" TextColor="#333" BorderColor="#ccc" BorderWidth="1" CornerRadius="8" FontSize="11" Padding="0"/>
+
+        </Grid>
+
+        <Label Grid.Row="2" 
+               Text="{Binding SeciliBaslik}"
+               FontSize="18"
+               FontAttributes="Bold"
+               TextColor="{AppThemeBinding Light=#555, Dark=#CCC}" 
+               HorizontalOptions="Center"
+               Margin="0,10,0,5"/>
+
+        <ActivityIndicator Grid.Row="3" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#D32F2F" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+        <CollectionView Grid.Row="4" ItemsSource="{Binding Haberler}" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="15,0,15,0" Padding="10" CornerRadius="10" HasShadow="True" BorderColor="Transparent" 
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+
+                        <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Image Grid.Row="0" Grid.RowSpan="3" Grid.Column="0" Source="{Binding ResimUrl}" Aspect="AspectFill" HeightRequest="80" WidthRequest="80"/>
+
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding Baslik}" FontAttributes="Bold" FontSize="15" 
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                   MaxLines="2" LineBreakMode="TailTruncation"/>
+
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding Ozet}" FontSize="12" 
+                                   TextColor="{AppThemeBinding Light=Gray, Dark=#AAAAAA}" 
+                                   MaxLines="2" LineBreakMode="TailTruncation" Margin="0,5,0,0"/>
+
+                            <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*, Auto" Margin="0,10,0,0">
+                                <Label Grid.Column="0" Text="{Binding Tarih}" FontSize="10" TextColor="LightGray" VerticalOptions="Center"/>
+                                <Button Grid.Column="1" Text="OKU" FontSize="11" HeightRequest="30" Padding="10,0" CornerRadius="5" BackgroundColor="#D32F2F" TextColor="White" Command="{Binding Source={x:Reference HaberSayfasi}, Path=BindingContext.HabereGitCommand}" CommandParameter="{Binding Link}"/>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <BoxView HeightRequest="20"/>
+            </CollectionView.Footer>
+        </CollectionView>
+    </Grid>
+</ContentPage>

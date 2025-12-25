@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:BSM322_Odev3_RanaAkyüz.ViewModels"
+             x:Class="BSM322_Odev3_RanaAkyüz.View.YapilacaklarPage"
+             Title="Yapılacaklar"
+             BackgroundColor="{AppThemeBinding Light=#F0F2F5, Dark=#121212}"
+             Shell.NavBarIsVisible="False">
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <Label Grid.Row="0" 
+               Text="Yapılacaklar Listesi"
+               FontSize="25"
+               FontAttributes="Bold"
+               TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+               HorizontalOptions="Center"
+               Margin="0,20,0,10"/>
+
+        <Frame Grid.Row="1" Margin="10,0,10,10" Padding="15" CornerRadius="10" HasShadow="True"
+               BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+               BorderColor="Transparent">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Yeni Görev Oluştur" FontAttributes="Bold" FontSize="16" 
+                       TextColor="{AppThemeBinding Light=#333, Dark=White}"/>
+
+                <Entry Placeholder="Görev Başlığı (Zorunlu)" 
+                       Text="{Binding YeniBaslik}"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                       PlaceholderColor="{AppThemeBinding Light=Gray, Dark=#999999}"/>
+
+                <Editor Placeholder="Detay / Açıklama..." 
+                        Text="{Binding YeniIcerik}"
+                        HeightRequest="60"
+                        TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                        PlaceholderColor="{AppThemeBinding Light=Gray, Dark=#999999}"/>
+
+                <Grid ColumnDefinitions="*, *">
+                    <DatePicker Grid.Column="0" 
+                                Date="{Binding YeniTarih}" 
+                                Format="dd/MM/yyyy" 
+                                TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                BackgroundColor="Transparent"/>
+
+                    <TimePicker Grid.Column="1" 
+                                Time="{Binding YeniSaat}" 
+                                TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                BackgroundColor="Transparent"/>
+                </Grid>
+
+                <Button Text="LİSTEYE EKLE" 
+                        Command="{Binding EkleCommand}"
+                        BackgroundColor="#512BD4" 
+                        TextColor="White"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        HeightRequest="45"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Gorevler}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="Henüz görev eklenmedi." 
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center" 
+                       TextColor="Gray"
+                       Margin="0,50,0,0"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="10,0,10,0" Padding="10" CornerRadius="10" BorderColor="Transparent"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <CheckBox Grid.Column="0" 
+                                      IsChecked="{Binding YapildiMi}" 
+                                      Color="#512BD4" 
+                                      VerticalOptions="Start"
+                                      CheckedChanged="CheckBox_CheckedChanged"/>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Baslik}" FontAttributes="Bold" FontSize="15" 
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding YapildiMi}" Value="True">
+                                            <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                            <Setter Property="TextColor" Value="Gray"/>
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding YapildiMi}" Value="False">
+                                            <Setter Property="TextDecorations" Value="None"/>
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+
+                                <Label Text="{Binding Icerik}" FontSize="12" TextColor="Gray"/>
+                                <Label Text="{Binding ZamanFormatli}" FontSize="11" TextColor="#512BD4"/>
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="2" Text="SİL" FontSize="11" HeightRequest="35" WidthRequest="50" BackgroundColor="#FF3B30" TextColor="White" Padding="0" CornerRadius="5" VerticalOptions="Center" Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:YapilacaklarViewModel}}, Path=SilCommand}" CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <BoxView HeightRequest="20"/>
+            </CollectionView.Footer>
+        </CollectionView>
+    </Grid>
+</ContentPage>

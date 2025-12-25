@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BSM322_Odev3_RanaAkyüz.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:BSM322_Odev3_RanaAkyüz.View"
+    Title="BSM322_Odev3"
+    
+    
+    FlyoutBackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+    Shell.BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+    Shell.TitleColor="{AppThemeBinding Light=Black, Dark=White}"
+    Shell.ForegroundColor="{AppThemeBinding Light=Black, Dark=White}"
+    
+    FlyoutHeaderBehavior="Default">
+
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout BackgroundColor="{AppThemeBinding Light=#F0F2F5, Dark=Black}" Padding="20">
+            <Label Text="MENÜ" 
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                   FontSize="24" 
+                   FontAttributes="Bold"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Giriş">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kurlar">
+        <ShellContent ContentTemplate="{DataTemplate views:KurlarPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Haberler">
+        <ShellContent ContentTemplate="{DataTemplate views:HaberlerPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Hava Durumu">
+        <ShellContent ContentTemplate="{DataTemplate views:HavaDurumuPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Yapılacaklar">
+        <ShellContent ContentTemplate="{DataTemplate views:YapilacaklarPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Ayarlar">
+        <ShellContent ContentTemplate="{DataTemplate views:AyarlarPage}" />
+    </FlyoutItem>
+
+    
+
+</Shell>

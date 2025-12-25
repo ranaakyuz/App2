@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:BSM322_Odev3_RanaAkyüz.ViewModels"
+             x:Class="BSM322_Odev3_RanaAkyüz.View.LoginPage"
+             Title="Giriş Yap"
+             BackgroundColor="#F0F2F5"
+             NavigationPage.HasNavigationBar="False">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center">
+
+
+            <Label Text="Hoş Geldiniz"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#512BD4"
+                   HorizontalOptions="Center" />
+
+            
+
+            <Frame BorderColor="#512BD4" CornerRadius="10" Padding="0" BackgroundColor="White">
+                <Entry Placeholder="E-posta Adresi"
+                       Text="{Binding Email}"
+                       Keyboard="Email"
+                       Margin="15,5"
+                       TextColor="Black" 
+                       PlaceholderColor="Gray"/>
+            </Frame>
+
+            <Frame BorderColor="#512BD4" CornerRadius="10" Padding="0" BackgroundColor="White">
+                <Entry Placeholder="Şifre"
+                       Text="{Binding Password}"
+                       IsPassword="True"
+                       Margin="15,5"
+                       TextColor="Black"
+                       PlaceholderColor="Gray"/>
+            </Frame>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                               IsVisible="{Binding IsBusy}"
+                               Color="#512BD4"
+                               HeightRequest="40"/>
+
+            <Button Text="OTURUM AÇ"
+                    Command="{Binding LoginCommand}"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    CornerRadius="25"
+                    HeightRequest="60"
+                    FontAttributes="Bold"
+                    FontSize="18"/>
+
+            <Button Text="Hesabım Yok? Kaydol"
+                    Command="{Binding RegisterCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="#512BD4"
+                    FontAttributes="Bold"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

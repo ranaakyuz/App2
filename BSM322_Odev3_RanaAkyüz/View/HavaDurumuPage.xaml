@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:BSM322_Odev3_RanaAkyüz.ViewModels"
+             x:Class="BSM322_Odev3_RanaAkyüz.View.HavaDurumuPage"
+             Title="Hava Durumu"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.BindingContext>
+        <viewModels:HavaDurumuViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Padding="15,20,15,10">
+
+            <Label Grid.Column="0" 
+                   Text="Hava Durumu"
+                   FontSize="25"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+            <Grid Grid.Column="1" VerticalOptions="Center">
+
+                <ActivityIndicator IsRunning="{Binding IsRefreshing}"
+                                   IsVisible="{Binding IsRefreshing}"
+                                   Color="{AppThemeBinding Light=#512BD4, Dark=#BB86FC}"
+                                   HeightRequest="40"
+                                   WidthRequest="40"/>
+
+                <Button Text="↻"
+                        FontSize="24"
+                        Command="{Binding YenileCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#512BD4, Dark=#BB86FC}"
+                        FontAttributes="Bold"
+                        HeightRequest="40"
+                        WidthRequest="50"
+                        Padding="0">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsRefreshing}" Value="True">
+                            <Setter Property="IsVisible" Value="False"/>
+                        </DataTrigger>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsRefreshing}" Value="False">
+                            <Setter Property="IsVisible" Value="True"/>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </Grid>
+        </Grid>
+
+        <Frame Grid.Row="1" Margin="10" Padding="0" CornerRadius="10" 
+               BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#1E1E1E}" 
+               BorderColor="Transparent">
+            <Grid ColumnDefinitions="*, Auto">
+                <Entry Grid.Column="0" 
+                       Placeholder="Şehir ismi girin (Örn: Istanbul)"
+                       Text="{Binding GirilenSehir}"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                       PlaceholderColor="Gray"
+                       Margin="10,0"/>
+
+                <Button Grid.Column="1" 
+                        Text="EKLE" 
+                        Command="{Binding EkleCommand}"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        Margin="5"/>
+            </Grid>
+        </Frame>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Sehirler}" Margin="10">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="15" HasShadow="True" Padding="0" 
+                           BorderColor="Transparent"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="*, Auto" Padding="15,10">
+                                <Label Grid.Column="0" 
+                                       Text="{Binding Isim}" 
+                                       FontSize="22" 
+                                       FontAttributes="Bold" 
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                       VerticalOptions="Center"/>
+
+                                <Button Grid.Column="1" 
+                                        Text="SİL" 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:HavaDurumuViewModel}}, Path=SilCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#F44336"
+                                        TextColor="White"
+                                        FontAttributes="Bold"
+                                        HeightRequest="35"
+                                        Padding="10,0"
+                                        CornerRadius="8"
+                                        HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Image Source="{Binding ResimUrl}" 
+                                   HeightRequest="100" 
+                                   Aspect="Fill" 
+                                   BackgroundColor="White"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
